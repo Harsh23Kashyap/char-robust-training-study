@@ -1,0 +1,199 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/dev-normal-seed0.jsonl": "953049814228aec2e94423922d2f1a89e08f5efafeca4f945a2fd57720eee1bf",
+  "results/extension/dev-a3t_search-seed0.jsonl": "af8ab682a68bfa4a2ec4818e4bfca1648857e57e9856999f65b84a2c8db2641c",
+  "results/extension/dev-gate.json": "7c8388b5c982dd2b6781a4a398a6bc99d40239b42accd373f7ca43cbaf19b3e5",
+  "results/extension/progress.jsonl": "e0c2e700504c26fbb494ddf0531a2eb45d9d0c726b6d1d5938ea5b5379f60ea2",
+  "results/extension-run.json": "8fa3d463c4a7481022fccf90e67f60a8d0a71d2d39a80e5bedcce7c2c2fb4f96",
+  "results/extension/dev-normal-seed0.receipt.json.gz": "79d9344b9c5d8e2953d60e83feca8cd7bee36762088e298a0f611674379c9ee1",
+  "results/extension/dev-a3t_search-seed0.receipt.json.gz": "b3958deec12fedc1327c829e95ad21e145c57f5ac14fb95fcc5c0750a3d39a06",
+  "cache/datasets/glue-sst2/SST-2/dev.tsv": "54a9c12c77e402fc14d6a66a506f24d999f596b0176eb777c972cccc2f9cc4b0"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "normal: row count is 300",
+   "ok": true,
+   "detail": "300 rows"
+  },
+  {
+   "name": "normal: idx is 0..299 in file order (dev slice membership and order)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "normal: method and seed fields constant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "normal: clean and exhaustive are 0 or 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "normal: exhaustive implies clean (x is in its own perturbation space)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "normal: exhaustive equals exact worst-case margin above 0",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "normal: interval margin is a lower bound on the exact margin",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "a3t_search: row count is 300",
+   "ok": true,
+   "detail": "300 rows"
+  },
+  {
+   "name": "a3t_search: idx is 0..299 in file order (dev slice membership and order)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a3t_search: method and seed fields constant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a3t_search: clean and exhaustive are 0 or 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a3t_search: exhaustive implies clean (x is in its own perturbation space)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a3t_search: exhaustive equals exact worst-case margin above 0",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "a3t_search: interval margin is a lower bound on the exact margin",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "dev-gate.json normal clean accuracy matches recount",
+   "ok": true,
+   "detail": "recount 169/300, file 0.5633333333333334"
+  },
+  {
+   "name": "extension-run.json normal clean matches recount",
+   "ok": true,
+   "detail": "recount 169/300, file 169/300"
+  },
+  {
+   "name": "dev-gate.json normal exhaustive accuracy matches recount",
+   "ok": true,
+   "detail": "recount 69/300, file 0.23"
+  },
+  {
+   "name": "extension-run.json normal exhaustive matches recount",
+   "ok": true,
+   "detail": "recount 69/300, file 69/300"
+  },
+  {
+   "name": "dev-gate.json a3t_search clean accuracy matches recount",
+   "ok": true,
+   "detail": "recount 155/300, file 0.5166666666666667"
+  },
+  {
+   "name": "extension-run.json a3t_search clean matches recount",
+   "ok": true,
+   "detail": "recount 155/300, file 155/300"
+  },
+  {
+   "name": "dev-gate.json a3t_search exhaustive accuracy matches recount",
+   "ok": true,
+   "detail": "recount 155/300, file 0.5166666666666667"
+  },
+  {
+   "name": "extension-run.json a3t_search exhaustive matches recount",
+   "ok": true,
+   "detail": "recount 155/300, file 155/300"
+  },
+  {
+   "name": "opening gate decision recomputed from PROTOCOL.md rule matches dev-gate.json",
+   "ok": true,
+   "detail": "gap 28.7 points (floor 10), a3t_search clean 51.7 percent (floor 60)"
+  },
+  {
+   "name": "extension-run.json exhaustive gap matches recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl lists exactly the two dev runs with return code 0",
+   "ok": true,
+   "detail": "2 rows"
+  },
+  {
+   "name": "receipt for normal names this method, the dev split and this output",
+   "ok": true
+  },
+  {
+   "name": "receipt for a3t_search names this method, the dev split and this output",
+   "ok": true
+  },
+  {
+   "name": "no test-cohort outputs or analysis.json exist (gate stopped the run)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two normal rows",
+   "rejected": true
+  },
+  {
+   "name": "change one a3t_search exact margin sign",
+   "rejected": true
+  },
+  {
+   "name": "replace a dev idx with one outside the slice",
+   "rejected": true
+  },
+  {
+   "name": "drop the last a3t_search row",
+   "rejected": true
+  },
+  {
+   "name": "flip one normal clean outcome",
+   "rejected": true
+  },
+  {
+   "name": "flip the recorded gate decision",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": null,
+  "primary_endpoint_note": "inconclusive: gate failed, test cohort not evaluated, so no exhaustive difference exists",
+  "dev_counts": {
+   "normal": {
+    "clean": 169,
+    "exhaustive": 69
+   },
+   "a3t_search": {
+    "clean": 155,
+    "exhaustive": 155
+   }
+  },
+  "dev_positive_labels": 155,
+  "dev_exhaustive_gap_points": 28.7,
+  "dev_a3t_search_clean_percent": 51.7,
+  "gate_passed": false,
+  "a3t_search_clean_equals_positive_label": "300/300"
+ }
+}

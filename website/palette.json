@@ -1,0 +1,100 @@
+{
+ "pairs": [
+  {
+   "name": "text on paper",
+   "fg": "#22252a",
+   "bg": "#f4f4f1",
+   "kind": "text"
+  },
+  {
+   "name": "muted on paper",
+   "fg": "#535860",
+   "bg": "#f4f4f1",
+   "kind": "text"
+  },
+  {
+   "name": "accent on paper",
+   "fg": "#a81848",
+   "bg": "#f4f4f1",
+   "kind": "text"
+  },
+  {
+   "name": "text on card",
+   "fg": "#22252a",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "muted on card",
+   "fg": "#535860",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "accent on card",
+   "fg": "#a81848",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "rule line on card",
+   "fg": "#7d828a",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "button text on accent",
+   "fg": "#ffffff",
+   "bg": "#a81848",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on paper",
+   "fg": "#e9e7e2",
+   "bg": "#17191c",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on paper",
+   "fg": "#a7acb3",
+   "bg": "#17191c",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on paper",
+   "fg": "#f28dab",
+   "bg": "#17191c",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on card",
+   "fg": "#e9e7e2",
+   "bg": "#202328",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on card",
+   "fg": "#a7acb3",
+   "bg": "#202328",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on card",
+   "fg": "#f28dab",
+   "bg": "#202328",
+   "kind": "text"
+  },
+  {
+   "name": "dark rule line on card",
+   "fg": "#80868e",
+   "bg": "#202328",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#17191c",
+   "bg": "#f28dab",
+   "kind": "text"
+  }
+ ]
+}

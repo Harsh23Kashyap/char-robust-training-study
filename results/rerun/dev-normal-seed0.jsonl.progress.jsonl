@@ -1,0 +1,7 @@
+{"epoch": 0, "method": "normal", "mean_loss": 0.6984793066978454, "seed": 0}
+{"epoch": 1, "method": "normal", "mean_loss": 0.6488447480201721, "seed": 0}
+{"epoch": 2, "method": "normal", "mean_loss": 0.5784125416278839, "seed": 0}
+{"epoch": 3, "method": "normal", "mean_loss": 0.48940469551086424, "seed": 0}
+{"epoch": 4, "method": "normal", "mean_loss": 0.40472999703884127, "seed": 0}
+{"epoch": 5, "method": "normal", "mean_loss": 0.31836186242103576, "seed": 0}
+{"method": "normal", "seed": 0, "train_seconds": 113.8, "eval_seconds": 5.1}

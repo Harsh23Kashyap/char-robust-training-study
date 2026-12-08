@@ -1,0 +1,13 @@
+{
+ "accuracy": {
+  "normal": {
+   "clean": 0.5633333333333334,
+   "exhaustive": 0.23
+  },
+  "a3t_search": {
+   "clean": 0.5166666666666667,
+   "exhaustive": 0.5166666666666667
+  }
+ },
+ "passed": false
+}

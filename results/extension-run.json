@@ -1,0 +1,37 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-05T19:55:32Z",
+ "finished": "2026-12-05T20:26:15Z",
+ "exit_code": 1,
+ "failure_kept": true,
+ "exit_reason": "opening development gate failed as PROTOCOL.md defines (A3T(search) clean accuracy 155 of 300 = 51.7 percent, below the 60 percent floor); run_extension.py stopped before the test cohort",
+ "primary_result": "inconclusive: the test cohort was not evaluated, so no exhaustive or clean difference exists",
+ "dev_gate": {
+  "normal": {
+   "clean": "169/300",
+   "exhaustive": "69/300"
+  },
+  "a3t_search": {
+   "clean": "155/300",
+   "exhaustive": "155/300"
+  },
+  "exhaustive_gap_points": 28.7,
+  "gap_floor_points": 10,
+  "clean_floor_percent": 60,
+  "passed": false,
+  "note": "155 of 300 dev sentences are positive; a3t_search clean and exhaustive both equal 155, consistent with predicting every sentence positive (not checked per sentence)"
+ },
+ "outputs": [
+  "results/extension/progress.jsonl",
+  "results/extension/dev-gate.json",
+  "results/extension/dev-normal-seed0.jsonl",
+  "results/extension/dev-normal-seed0.jsonl.progress.jsonl",
+  "results/extension/dev-normal-seed0.receipt.json.gz",
+  "results/extension/dev-a3t_search-seed0.jsonl",
+  "results/extension/dev-a3t_search-seed0.jsonl.progress.jsonl",
+  "results/extension/dev-a3t_search-seed0.receipt.json.gz",
+  "results/logs/extension-run.log"
+ ],
+ "receipts": 2
+}

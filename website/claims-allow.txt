@@ -1,0 +1,6 @@
+# Structural numbers: venue year, arXiv id, seed, CC BY licence version
+2020
+2002.09579
+0
+1
+4.0

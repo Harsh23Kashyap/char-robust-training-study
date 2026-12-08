@@ -1,0 +1,101 @@
+{
+ "paper": {
+  "title": "Robustness to Programmable String Transformations via Augmented Abstract Training",
+  "version": "arXiv 2002.09579v4",
+  "url": "https://arxiv.org/abs/2002.09579",
+  "pdf_sha256": "305c4bf59c6f048e2e38cb15e239e7ba4c0523b999389e6e4ed6181d4caa601c"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3 The Perturbation-Robustness Problem",
+  "5 Experiments (5.1 setup, 5.2 RQ1 and RQ2)",
+  "6 Conclusion, Limitations, and Future Work",
+  "A.3 Details of experiments (models, perturbations, baselines, A3T objective)"
+ ],
+ "pages_total": 17,
+ "pages_read": 9,
+ "pages_skimmed": 8,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  6,
+  7,
+  8,
+  9,
+  14,
+  15
+ ],
+ "pages_skimmed_list": [
+  4,
+  5,
+  10,
+  11,
+  12,
+  13,
+  16,
+  17
+ ],
+ "figures_total": 5,
+ "figures_inspected": [
+  "Figure 1 (text extraction)",
+  "Table 1",
+  "Table 2",
+  "Table 3",
+  "Table 4",
+  "Table 5 (reproduced result, text extraction clean)",
+  "Figure 3 (data labels via text extraction)"
+ ],
+ "code": {
+  "repo": "https://github.com/ForeverZyh/A3T",
+  "commit": "46b4aabc3e0212653e9354b8d76e371ad88a398f",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 60
+   },
+   {
+    "path": "exp_scripts.txt",
+    "lines": 10
+   },
+   {
+    "path": "models/char_SST2.py",
+    "lines": 80
+   },
+   {
+    "path": "dataset/dataset_loader.py",
+    "lines": 56
+   },
+   {
+    "path": "utils.py",
+    "lines": 11
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "diffai/ (submodule, commit 60696f743087731315e60564339b1ba8c7cc474a)",
+   "reason": "not cloned yet; holds the A3T training loop, to be read in the design stage"
+  },
+  {
+   "path": "models/char_AG.py, models/word_SST2.py, exp_scripts_AG.py, exp_scripts_SST2.py",
+   "reason": "AG and word-level experiments are not reproduced"
+  },
+  {
+   "path": "Section 4 (method formalism) and Appendix A.1, A.2 (semantics, soundness proof)",
+   "reason": "skimmed at express depth; no claim is drawn from them"
+  }
+ ],
+ "open_questions": [
+  "Which diffai flags reproduce A3T(search) for {(TSwapPair,1),(TSubAdj,1)} on SST2char: exp_scripts.txt shows --adv-train=2 with --transform='swap' and --train-ratio=0.25; the search variant flag is not yet confirmed.",
+  "How many epochs the paper trained the SST2 char model (exp_scripts.txt shows --epochs 10 for diffai runs; Keras baselines use early stopping with patience 5).",
+  "Whether exhaustive accuracy in Table 5 is over all 1,820 test sentences."
+ ]
+}

@@ -1,0 +1,1 @@
+Stopped by the agent during Normal exhaustive evaluation: the conv-based evaluation took over 3 minutes for 300 sentences; replaced by a table-lookup evaluation (same arithmetic). No accuracy was produced.

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>A3T character-level check: exact worst-case training on SST-2</title>
+  <meta name="description" content="A reduced-scale check of A3T on character-level SST-2, and why our exact worst-case training extension stopped at its gate.">
+  <script type="module" crossorigin src="/char-robust-training-study/assets/main-DpZMKjvx.js"></script>
+  <link rel="stylesheet" crossorigin href="/char-robust-training-study/assets/main-C785OGfd.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of A3T (Zhang, Albarghouthi and D'Antoni, ICML 2020)</p>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="question">
+      <h1 id="question">Does training on the exact worst case of a typing-slip space beat A3T on character-level SST-2?</h1>
+      <p class="lede">A3T trains a text classifier to keep its answer when a sentence gets one pair of adjacent letters swapped and one letter replaced by a key next to it on the keyboard. We asked whether training on the exact worst case of that space does better. The answer is open: our run stopped before the test.</p>
+      <div class="paper-result">
+        <h2>What the paper showed: full SST-2, the authors' implementation</h2>
+        <p>The paper's Table 5 reports Normal at 77.0 percent clean and 23.0 percent exhaustive, and A3T(search) at 70.2 percent clean and 48.7 percent exhaustive. Exhaustive accuracy counts a sentence only if every string in the perturbation space is still classified correctly.</p>
+      </div>
+      <div class="split">
+        <div class="finding">
+          <h2>Our extension: primary result</h2>
+          <p class="verdict">Inconclusive</p>
+          <p>The sealed run stopped at its opening gate, so the 1,448-sentence test cohort was never scored and exact worst-case training was never run.</p>
+          <h3>Our control at the gate: 300 development sentences, seed 0</h3>
+          <dl class="pair-list counts">
+            <dt>Normal training</dt><dd>clean 169 of 300 (56.3 percent), exhaustive 69 of 300 (23.0 percent)</dd>
+            <dt>A3T(search)</dt><dd>clean 155 of 300, exhaustive 155 of 300 (51.7 percent each)</dd>
+          </dl>
+          <p>A3T(search) predicted the positive class for 300 of 300 of these sentences, so its exhaustive score reflects a constant classifier, not robustness.</p>
+          <p><a class="action" href="#checker">Open the sentence checker</a></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">A saved example from the 300 development sentences</h2>
+          <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+          <div id="error" hidden>
+            <p>The saved results could not be loaded. Check your connection, then try again.</p>
+            <button id="retry" type="button">Retry</button>
+          </div>
+          <div id="saved-card"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <section id="checker" class="sheet" aria-labelledby="checker-title">
+        <h2 id="checker-title">Sentence checker: our two models on 300 development sentences</h2>
+        <p class="note">Pick a sentence and compare how Normal training and A3T(search) handle the worst slip in the space. Each needle is the exact worst-case margin: right of the line, the prediction survives every swap and adjacent-key slip; left of it, some slip makes it wrong. Review text is withheld: the SST-2 sentences are lowercased movie review fragments, and full personal names cannot be redacted reliably in lowercase text, so only the position and gold label are shown.</p>
+        <div class="controls">
+          <fieldset>
+            <legend>Show sentences</legend>
+            <div class="filters" id="filters"></div>
+          </fieldset>
+          <label class="pick">Sentence <select id="pick"></select></label>
+        </div>
+        <div id="compare" class="compare" aria-live="polite"></div>
+        <div class="row-actions">
+          <button id="play" type="button">Play through these sentences</button>
+          <button id="pause" type="button" hidden>Pause</button>
+          <span id="playstate" class="muted">paused</span>
+          <button id="export" type="button" class="primary">Export this comparison</button>
+        </div>
+        <p class="muted small">The export is a JSON file with the data hash and claim ids; <code>tools/check_export.py</code> accepts it only if every outcome matches the site data.</p>
+      </section>
+
+      <section class="sheet" aria-labelledby="gate-title">
+        <h2 id="gate-title">Opening gate counts: our runs on 300 development sentences</h2>
+        <p>The gate required A3T(search) clean accuracy of at least 60 percent and an exhaustive gap of at least 10 points; the gap was 28.7 points and clean accuracy was 51.7 percent.</p>
+        <div class="scroll-region" tabindex="0" role="region" aria-label="Gate counts chart">
+          <div id="chart"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">The paper and our work in detail</h2>
+
+      <details>
+        <summary>The paper: what A3T set out to do and its full-scale result</summary>
+        <p>A3T writes the perturbations an attacker may make as a small program of string transformations, such as one swap of adjacent characters and one substitution of a character by a keyboard neighbour. It splits the space: the part with few choices is searched (the worst concrete string is found and trained on), and the part with many choices is covered by an abstract interval that over-approximates every string at once. Training then lowers the loss on that combined worst case.</p>
+        <p>The paper's Table 5 reports Normal at 77.0 percent clean and 23.0 percent exhaustive, and A3T(search) at 70.2 percent clean and 48.7 percent exhaustive. These are the authors' numbers on the full data with their implementation; we did not reproduce them.</p>
+      </details>
+
+      <details>
+        <summary>Our reproduction attempt: reduced scale, separate PyTorch code</summary>
+        <p>The models were trained on 4,000 of 67,349 GLUE SST-2 training sentences for 6 epochs and scored on the first 300 of 872 validation sentences, 155 of them positive.</p>
+        <p>An earlier baseline with 3 epochs and the curriculum weight rising to 1.0 collapsed the same way: A3T(search) 155 of 300 clean and exhaustive, Normal 165 of 300 clean and 70 of 300 exhaustive.</p>
+        <p>Our setup differs from the paper's: about 6 percent of the training data, fixed epochs with no early stopping, a PyTorch reimplementation and a looser substitution hull. The match of our Normal exhaustive score to the paper's 23.0 comes from a different set and scale, so it is not evidence of reproduction.</p>
+      </details>
+
+      <details>
+        <summary>Our extension: exact worst-case training, stopped at the gate</summary>
+        <p>The plan was to train on the exact worst string of the space, found by splitting each sentence into windows, instead of A3T's search plus interval. The primary result is inconclusive: the sealed run stopped at its opening gate, so the 1,448-sentence test cohort was never scored and exact worst-case training was never run.</p>
+        <p>A3T(search) predicted the positive class for 300 of 300 development sentences, so its exhaustive accuracy reflects a constant classifier. Any new attempt, for example with a different curriculum schedule, is a new design.</p>
+      </details>
+
+      <details>
+        <summary>Checks on what did run</summary>
+        <ul>
+          <li>A separate validator recomputed every count from raw outputs: 28 of 28 checks pass and 6 of 6 planted corruptions are rejected.</li>
+          <li>A clean rerun gave identical outcomes on 300 of 300 rows for both methods and the same gate decision.</li>
+          <li>The exact exhaustive computation agrees with brute-force enumeration on 36 of 36 short sentences.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Methods and limits</summary>
+        <ul>
+          <li>One seed on 300 development sentences; the collapse may come from our reimplementation or scale rather than from A3T, and this was not separated.</li>
+          <li>HotFlip accuracy, further seeds, full-scale training and the word-level experiments were not run.</li>
+          <li>Labels: the gate counts are actual local execution; the constant-classifier finding and the check counts are separately implemented local validation; the paper's figures are quoted, not measured here.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Yuhao Zhang, Aws Albarghouthi, Loris D'Antoni. Robustness to Programmable String Transformations via Augmented Abstract Training. ICML 2020. <a href="https://arxiv.org/abs/2002.09579">arXiv 2002.09579</a>.</li>
+          <li>Paper artifact code: <a href="https://github.com/ForeverZyh/A3T">github.com/ForeverZyh/A3T</a>, tag artifacts, MIT license. Our code is a separate PyTorch reimplementation.</li>
+          <li>Data: GLUE SST-2 via <a href="https://www.tensorflow.org/datasets/catalog/glue">TensorFlow Datasets</a>.</li>
+          <li>Design review method: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Robustness to Programmable String Transformations via Augmented Abstract Training (A3T); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/char-robust-training-study">Source and supplied research evidence</a></p></body>
+</html>

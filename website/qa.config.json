@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["a3t-char-check-prefs"],
+  "steps": [
+    {"name": "saved example shows both methods", "actions": [], "expect": [{"text": ["#saved-card", "Normal training"]}, {"text": ["#saved-card", "flipped by its worst slip"]}]},
+    {"name": "filter to Normal flipped by a slip", "actions": [{"click": "[data-filter=normal-flipped]"}], "expect": [{"text": ["#compare", "right on the original, flipped by its worst slip"]}]},
+    {"name": "filter to A3T(search) wrong", "actions": [{"click": "[data-filter=a3t-wrong]"}], "expect": [{"text": ["#compare", "Gold label: negative"]}]},
+    {"name": "open the paper disclosure", "actions": [{"click": ".more details:first-of-type summary"}], "expect": [{"visible": ".more details:first-of-type p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
