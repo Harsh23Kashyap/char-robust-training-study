@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light dark">
   <title>A3T character-level check: exact worst-case training on SST-2</title>
   <meta name="description" content="A reduced-scale check of A3T on character-level SST-2, and why our exact worst-case training extension stopped at its gate.">
-  <script type="module" crossorigin src="/char-robust-training-study/assets/main-DpZMKjvx.js"></script>
-  <link rel="stylesheet" crossorigin href="/char-robust-training-study/assets/main-C785OGfd.css">
+  <script type="module" crossorigin src="./assets/main-DQOutLOv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-5rb2s2NA.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,8 +17,16 @@
   </header>
   <main id="main">
     <section class="opening" aria-labelledby="question">
-      <h1 id="question">Does training on the exact worst case of a typing-slip space beat A3T on character-level SST-2?</h1>
-      <p class="lede">A3T trains a text classifier to keep its answer when a sentence gets one pair of adjacent letters swapped and one letter replaced by a key next to it on the keyboard. We asked whether training on the exact worst case of that space does better. The answer is open: our run stopped before the test.</p>
+      <h1 id="question">When a “robust” score hides one answer</h1>
+      <p class="lede">Our reduced-scale model answered positive on all 300 development sentences. Its 51.7% exhaustive accuracy equals the positive-label share. The planned test stopped here.</p>
+          <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+          <div id="error" hidden>
+            <p>The saved results could not be loaded. Check your connection, then try again.</p>
+            <button id="retry" type="button">Retry</button>
+          </div>
+      <div id="diagnostic" aria-label="Robustness sanity check"></div>
+      <details class="original-gate"><summary>Original research question and gate evidence</summary>
+      <p>Does exact worst-case training beat A3T(search) on character-level SST-2? The question remains open: the test cohort was not scored. This diagnostic reuses the saved development outputs; it is not a new training experiment or a result about the authors’ implementation.</p>
       <div class="paper-result">
         <h2>What the paper showed: full SST-2, the authors' implementation</h2>
         <p>The paper's Table 5 reports Normal at 77.0 percent clean and 23.0 percent exhaustive, and A3T(search) at 70.2 percent clean and 48.7 percent exhaustive. Exhaustive accuracy counts a sentence only if every string in the perturbation space is still classified correctly.</p>
@@ -38,14 +46,10 @@
         </div>
         <aside class="saved" aria-labelledby="saved-title">
           <h2 id="saved-title">A saved example from the 300 development sentences</h2>
-          <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
-          <div id="error" hidden>
-            <p>The saved results could not be loaded. Check your connection, then try again.</p>
-            <button id="retry" type="button">Retry</button>
-          </div>
           <div id="saved-card"></div>
         </aside>
       </div>
+      </details>
     </section>
 
     <div id="app" hidden>
@@ -77,6 +81,14 @@
         </div>
       </section>
     </div>
+
+    <section class="more" aria-labelledby="next-study-title">
+      <h2 id="next-study-title">What I would test next</h2>
+      <details><summary>Separate implementation mismatch from training collapse</summary>
+      <p>The saved run uses a substitution hull that can cover changes at every position at once. Before retraining, compare that bound with the authors’ implementation of the one-substitution budget on small, fully enumerable inputs. Then freeze a matched comparison of the current hull, a source-faithful bound and exact enumeration, with equal data and training budgets. Track both classes’ clean and exhaustive accuracy, the prediction distribution and bound tightness. Keep the test cohort sealed until development gates pass.</p>
+      <p>This is a proposed follow-up, not an executed experiment or a novelty claim. <a href="https://github.com/ForeverZyh/A3T">The original implementation</a> and the authors’ <a href="https://aclanthology.org/2021.emnlp-main.82/">later work on certified LSTM robustness</a> provide relevant implementation and related-work checks. The diagnostic above only recounts our saved outputs.</p>
+      </details>
+    </section>
 
     <section class="more" aria-labelledby="more-title">
       <h2 id="more-title">The paper and our work in detail</h2>
@@ -129,9 +141,9 @@
       </details>
     </section>
   </main>
-  <footer>
+  <footer><p><a href="original/">Original study page</a> · <a href="https://github.com/Harsh23Kashyap/char-robust-training-study">Code and saved evidence</a></p>
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of Robustness to Programmable String Transformations via Augmented Abstract Training (A3T); not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/char-robust-training-study">Source and supplied research evidence</a></p></body>
+</body>
 </html>

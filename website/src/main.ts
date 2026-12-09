@@ -1,5 +1,6 @@
 import "./base.css";
 import "./site.css";
+import { mountDiagnostic } from "./diagnostic";
 import { loadData, type StudyData } from "./data";
 import { downloadJson } from "./export";
 import { readPrefs, writePrefs } from "./prefs";
@@ -146,6 +147,12 @@ function render(data: Data): void {
   });
 
   applyFilter(filter);
+  mountDiagnostic(el("#diagnostic"), data.rows, data, (idx) => {
+    applyFilter("all");
+    show(idx);
+    el("#checker").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+    pick.focus({ preventScroll: true });
+  });
 }
 
 async function start(): Promise<void> {
