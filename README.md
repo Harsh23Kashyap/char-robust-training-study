@@ -1,5 +1,7 @@
 # Exact worst-case training against A3T(search) on character-level SST-2
 
+[Open the interactive study](https://harsh23kashyap.github.io/char-robust-training-study/)
+
 An independent study of "Robustness to Programmable String Transformations via Augmented Abstract Training" by Yuhao Zhang, Aws Albarghouthi and Loris D'Antoni (ICML 2020, arXiv 2002.09579); not affiliated with or endorsed by its authors.
 
 ## Question
