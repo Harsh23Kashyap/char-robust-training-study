@@ -31,7 +31,7 @@
       </div>
       <div class="split">
         <div class="finding">
-          <h2>Our extension: primary result</h2>
+          <h2>The result on 300 development sentences</h2>
           <p class="verdict">Inconclusive</p>
           <p>The sealed run stopped at its opening gate, so the 1,448-sentence test cohort was never scored and exact worst-case training was never run.</p>
           <h3>Our control at the gate: 300 development sentences, seed 0</h3>
@@ -52,7 +52,7 @@
 
     <div id="app" hidden>
       <section id="checker" class="sheet" aria-labelledby="checker-title">
-        <h2 id="checker-title">Sentence checker: our two models on 300 development sentences</h2>
+        <h2 id="checker-title">Compare the saved predictions for a sentence</h2>
         <p class="note">Pick a sentence and compare how Normal training and A3T(search) handle the worst slip in the space. Each needle is the exact worst-case margin: right of the line, the prediction survives every swap and adjacent-key slip; left of it, some slip makes it wrong. Review text is withheld: the SST-2 sentences are lowercased movie review fragments, and full personal names cannot be redacted reliably in lowercase text, so only the position and gold label are shown.</p>
         <div class="controls">
           <fieldset>

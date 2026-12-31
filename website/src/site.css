@@ -138,3 +138,31 @@ code { font-size: 0.9em; }
 body:has(#status[aria-busy="true"]) :is(.original-gate, .more, footer) {
   visibility: hidden;
 }
+
+@media (max-width: 420px) {
+  .diagnostic-heading a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .controls {
+    overflow: clip;
+  }
+
+  .controls > label {
+    flex: 0 1 100%;
+    min-width: 0;
+  }
+
+  .controls select {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .controls select:focus-visible {
+    outline-offset: -2px;
+  }
+}
